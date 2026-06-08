@@ -16,6 +16,10 @@ import { ProjectInterviewSection } from '@/components/projects/ProjectInterviewS
 import { ProjectImage } from '@/components/projects/ProjectImage'
 import { useProjects } from '@/context/ProjectsContext'
 import { isRuntimeProject } from '@/components/projects/ProjectRuntimeSection'
+import {
+  getProjectCoverUrl,
+  getProjectVideoUrl,
+} from '@/lib/projectLoader'
 import { getHeroLead } from '@/lib/projectSummary'
 
 const DEMO_SECTION_ID = 'demo'
@@ -67,10 +71,13 @@ export function ProjectDetailPage() {
   const showRuntimeExtras = isRuntimeProject(project)
   const heroLead = getHeroLead(project)
   const hasExternalDemo = Boolean(links?.demo?.trim())
+  const videoUrl = getProjectVideoUrl(project)
+  const coverUrl = getProjectCoverUrl(project)
   const hasLocalDemo = Boolean(
-    project.resolvedMedia.video ||
+    videoUrl ||
       project.media?.demo?.trim() ||
-      project.demo?.available,
+      project.demo?.available ||
+      coverUrl,
   )
 
   return (
@@ -234,8 +241,9 @@ export function ProjectDetailPage() {
         )}
 
         {(project.demo?.available ||
-          project.media?.demo ||
-          project.resolvedMedia.video) && (
+          project.media?.demo?.trim() ||
+          videoUrl ||
+          coverUrl) && (
           <section id={DEMO_SECTION_ID} className="scroll-mt-24">
             <SectionHeader label="Demo" title="Runtime Demo" />
             {project.demo?.commands && project.demo.commands.length > 0 && (

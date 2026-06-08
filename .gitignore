@@ -9,6 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
+
+# EdgeOne Pages rejects files > 25 MiB — keep demos as images or external URLs
+*.mp4
 dist-ssr
 *.local
 

@@ -182,7 +182,6 @@
     "cover": "cover.png",
     "hero": "hero.png",
     "demo": "",
-    "video": "demo.mp4",
     "screenshots": [
       {
         "title": "Demo 开场与内嵌选项",

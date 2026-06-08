@@ -42,6 +42,20 @@ export function resolveProjectMedia(
   }
 }
 
+export function getProjectVideoUrl(
+  project: LoadedProject,
+): string | undefined {
+  const local = project.resolvedMedia.video?.trim()
+  const external = project.links?.video?.trim()
+  return local || external || undefined
+}
+
+export function getProjectCoverUrl(
+  project: LoadedProject,
+): string | undefined {
+  return project.resolvedMedia.cover ?? project.resolvedMedia.hero
+}
+
 export function flattenTechStack(
   techStack: ProjectTechStack | undefined,
 ): string[] {
