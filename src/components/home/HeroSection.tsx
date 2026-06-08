@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, FileText } from 'lucide-react'
 import { GitHubIcon } from '@/components/ui/BrandIcons'
 import { Button } from '@/components/ui/Button'
-import { RuntimeDashboard } from './RuntimeDashboard'
+import { RuntimeStateFlow } from './RuntimeStateFlow'
 import { getHeroCopy } from '@/data/home'
 import { heroLinks } from '@/data/contact'
 import { useLanguage } from '@/i18n/LanguageContext'
@@ -63,7 +63,14 @@ export function HeroSection() {
 
           <motion.p
             variants={item}
-            className="mt-6 max-w-lg text-base leading-relaxed text-zinc-500"
+            className="mt-2 font-mono text-sm text-violet-300/80 md:text-base"
+          >
+            {heroCopy.tagline}
+          </motion.p>
+
+          <motion.p
+            variants={item}
+            className="mt-5 max-w-lg text-base leading-relaxed text-zinc-500"
           >
             {heroCopy.description}
           </motion.p>
@@ -107,7 +114,7 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        <RuntimeDashboard />
+        <RuntimeStateFlow />
       </div>
     </section>
   )

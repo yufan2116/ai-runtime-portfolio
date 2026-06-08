@@ -12,7 +12,7 @@ const zh: Dict = {
   'nav.lang': '中 / EN',
 
   // hero
-  'hero.kicker': 'AI 系统 · 全栈工程',
+  'hero.kicker': '可恢复 AI Runtime',
   'hero.cta.projects': '查看项目',
   'hero.cta.github': 'GitHub',
   'hero.cta.resume': '简历',
@@ -46,16 +46,16 @@ const zh: Dict = {
     '欢迎就 Agent Runtime、工作流系统、智能应用与全栈 AI 岗位或合作沟通。',
   'home.cta.contact': '联系我',
 
-  // runtime dashboard headings
-  'runtime.timeline': 'Timeline',
-  'runtime.tools': 'Tool Calls',
-  'runtime.artifacts': 'Artifact Workspace',
-  'runtime.preview': 'Preview',
-  'runtime.stream': 'Status Stream',
-  'runtime.logs': 'Logs',
-  'runtime.tab.timeline': 'Timeline',
-  'runtime.tab.tools': 'Tools',
-  'runtime.tab.logs': 'Logs',
+  // hero runtime state flow
+  'runtimeFlow.eyebrow': 'Runtime 状态机',
+  'runtimeFlow.title': '可恢复 Agent Run',
+  'runtimeFlow.active': '当前',
+  'runtimeFlow.metaTitle': '运行状态',
+  'runtimeFlow.runId': 'Run ID',
+  'runtimeFlow.currentState': '当前状态',
+  'runtimeFlow.recovery': '恢复能力',
+  'runtimeFlow.toolCalls': '工具调用',
+  'runtimeFlow.completed': '已完成',
 }
 
 const en: Dict = {
@@ -68,7 +68,7 @@ const en: Dict = {
   'nav.lang': 'EN / 中',
 
   // hero
-  'hero.kicker': 'AI Systems · Full Stack',
+  'hero.kicker': 'Recoverable AI Runtime',
   'hero.cta.projects': 'View Projects',
   'hero.cta.github': 'GitHub',
   'hero.cta.resume': 'Resume',
@@ -104,16 +104,16 @@ const en: Dict = {
     'Open to roles and collaborations across agent runtimes, workflow systems, intelligent apps, and full-stack AI.',
   'home.cta.contact': 'Contact',
 
-  // runtime dashboard headings
-  'runtime.timeline': 'Timeline',
-  'runtime.tools': 'Tool Calls',
-  'runtime.artifacts': 'Artifact Workspace',
-  'runtime.preview': 'Preview',
-  'runtime.stream': 'Status Stream',
-  'runtime.logs': 'Logs',
-  'runtime.tab.timeline': 'Timeline',
-  'runtime.tab.tools': 'Tools',
-  'runtime.tab.logs': 'Logs',
+  // hero runtime state flow
+  'runtimeFlow.eyebrow': 'Runtime State Machine',
+  'runtimeFlow.title': 'Recoverable Agent Run',
+  'runtimeFlow.active': 'Active',
+  'runtimeFlow.metaTitle': 'Run Status',
+  'runtimeFlow.runId': 'Run ID',
+  'runtimeFlow.currentState': 'State',
+  'runtimeFlow.recovery': 'Recovery',
+  'runtimeFlow.toolCalls': 'Tools',
+  'runtimeFlow.completed': 'Completed',
 }
 
 export function t(lang: Language, key: keyof typeof en): string {

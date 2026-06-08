@@ -16,10 +16,14 @@ export function getHeroCopy(lang: Language) {
   return {
     name: getDisplayName(lang),
     title: 'AI Systems & Runtime Engineer',
+    tagline:
+      lang === 'en'
+        ? 'Agent Runtime Architect'
+        : 'Agent Runtime 架构师',
     description:
       lang === 'en'
-        ? 'Building resilient AI systems, agent runtimes, developer tools, and intelligent applications.'
-        : '构建有韧性的 AI 系统、Agent Runtime、开发者工具与智能应用。',
+        ? 'Recoverable AI runtime systems — resilient agents, checkpointed runs, and production-grade orchestration.'
+        : '可恢复的 AI Runtime 系统 — 韧性 Agent、检查点续跑与生产级编排。',
     badges:
       lang === 'en'
         ? [
