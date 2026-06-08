@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "id": "",
+  "slug": "",
+  "title": "",
+  "subtitle": "",
+  "category": "",
+  "status": "Completed",
+  "featured": false,
+  "priority": 10,
+
+  "summary": {
+    "oneLine": "",
+    "short": "",
+    "problem": "",
+    "solution": ""
+  },
+
+  "role": {
+    "title": "",
+    "responsibilities": [],
+    "contributions": []
+  },
+
+  "techStack": {
+    "frontend": [],
+    "backend": [],
+    "ai": [],
+    "database": [],
+    "infra": [],
+    "tools": []
+  },
+
+  "highlights": [],
+  "features": [],
+
+  "sections": [
+    {
+      "id": "background",
+      "title": "项目背景",
+      "type": "text",
+      "content": ""
+    },
+    {
+      "id": "architecture",
+      "title": "系统架构",
+      "type": "architecture",
+      "content": {
+        "overview": "",
+        "image": "architecture.png",
+        "modules": []
+      }
+    },
+    {
+      "id": "technical-highlights",
+      "title": "技术亮点",
+      "type": "features",
+      "content": []
+    },
+    {
+      "id": "challenges",
+      "title": "技术挑战与解决方案",
+      "type": "challenges",
+      "content": []
+    }
+  ],
+
+  "metrics": [],
+
+  "media": {
+    "cover": "cover.png",
+    "hero": "hero.png",
+    "demo": "demo.gif",
+    "video": "demo.mp4",
+    "screenshots": []
+  },
+
+  "demo": {
+    "available": false,
+    "mode": "",
+    "commands": [],
+    "scenarios": []
+  },
+
+  "links": {
+    "github": "",
+    "demo": "",
+    "docs": "",
+    "video": ""
+  },
+
+  "resumeBullets": {
+    "zh": [],
+    "en": []
+  },
+
+  "interview": {
+    "pitchZh": "",
+    "pitchEn": "",
+    "qa": []
+  },
+
+  "tags": [],
+  "targetRoles": []
+}

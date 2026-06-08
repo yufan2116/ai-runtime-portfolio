@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.0",
+  "id": "moyun-xunzong",
+  "slug": "moyun-xunzong",
+  "title": "墨韵寻踪",
+  "subtitle": "文言文释义关卡 · 桌面学习应用",
+  "category": "EdTech",
+  "status": "Completed",
+  "featured": true,
+  "priority": 8,
+
+  "summary": {
+    "oneLine": "Vue3 + Electron 文言文闯关应用，集多考点答题、句序重排、语音吟诵、LLM 书签工坊与修习档案于一体。",
+    "short": "墨韵寻踪面向小初高学段的文言文与古诗词练习。玩家按「学段 × 科举品阶」闯关，在单题内完成字义辨析、词类活用、译文完形与语序重排；系统根据作答统计触发薄弱点定向补货，支持艾宾浩斯错题复活、洗墨池错题重练、闯关藏书签解锁与 LLM 驱动的墨客工坊制签。",
+    "problem": "课内文言练习往往停留在「单字单义选择题」，缺少与篇目语境、语法与语序的联动；题库静态、难以按个人薄弱点扩展；学习进度与错题复习缺少可视化档案；浏览器端进度与题库也不易在课堂/家庭场景下稳定交付。",
+    "solution": "采用「全能型题库条目」（slices + reorder_sequence + translation_cloze）统一承载多题型；ContextSlicer 驱动多考点切换，Pinia 管理会话、记忆调度与书签收藏；QuizService 结合本地字典/语料与 OpenAI 兼容 LLM 做定向补货与 UGC 断句制签；修习录聚合六维雷达与日课折线；Electron + SQLite 提供桌面分发与本机进度；Node 脚本完成种子升维并带 checkpoint 断点续传。"
+  },
+
+  "role": {
+    "title": "独立全栈开发者",
+    "responsibilities": [
+      "产品交互与关卡数值（阅历/品阶）设计",
+      "Vue3 前端组件与 Pinia 状态架构",
+      "题库 schema、校验与 LLM 命题/补货/UGC 管线",
+      "修习档案、书签系统与数据可视化",
+      "Electron 桌面壳、SQLite 持久化与 IPC",
+      "离线数据脚本与单元测试"
+    ],
+    "contributions": [
+      "设计并实现全能型 StoredQuizItem（slices[]、reorder_sequence[]、translation_cloze）及 normalizeStoredItem 校验层（quizBankCore.js）",
+      "实现 QuizCard 多阶段答题流：语境切片 → 选项/词性 → 译文完形 → 句序拖拽（vuedraggable）",
+      "构建 quizBankFilter 动态权重抽题（学段/位阶匹配、近期衰减、艾宾浩斯加成）与 targetedReplenish 定向 LLM 补货",
+      "实现 memoryStore 艾宾浩斯错题调度（全局 +5/+15 复活）、洗墨池 WashInkQuizModal 与 bookmarkUnlock 闯关藏书签",
+      "交付 UGCGenerator 墨客工坊：analyzeUgcCharacter 返回 core_token 与 segmented_lines，驱动 EtymologyCard 制签预览",
+      "实现 StudyProfileDrawer 修习录：文心雷达（Chart.js）、翰林步履日课折线、夫子提示与一键注入体验数据",
+      "编写 scripts/upgrade_database.js 批量升维 109 道种子题（限流 + 每 5 题 checkpoint），配套 87 项单元测试与 Windows 安装包"
+    ]
+  },
+
+  "techStack": {
+    "frontend": [
+      "Vue 3.5",
+      "Pinia 3",
+      "Vite 6",
+      "Tailwind CSS 3",
+      "vuedraggable 4",
+      "Chart.js 4",
+      "html2canvas"
+    ],
+    "backend": [
+      "Electron 33",
+      "Node.js ESM",
+      "electron IPC + preload（contextIsolation）"
+    ],
+    "ai": [
+      "OpenAI 兼容 Chat Completions API（DeepSeek / 智谱 GLM 等，llmConfig.js BYOK）",
+      "buildUniversalLLMSystemPrompt 结构化命题",
+      "buildUgcAnalysisSystemPrompt UGC 断句与 core_token 提取",
+      "字典 + 语料 Context（localResources.js）"
+    ],
+    "database": [
+      "SQLite3（Electron 用户进度/题库扩展）",
+      "src/data/db.json 种子题库（109 题）",
+      "localStorage（浏览器模式题库/统计/记忆调度/书签/日课）"
+    ],
+    "infra": [
+      "electron-builder（Windows NSIS + Portable）",
+      "Vite 生产构建"
+    ],
+    "tools": [
+      "Node.js built-in test runner（87 cases）",
+      "bcryptjs（Electron 管理端）",
+      "Web Speech API（语音吟诵匹配）"
+    ]
+  },
+
+  "highlights": [
+    "全能型题库 Schema",
+    "动态权重抽题",
+    "LLM 定向补货",
+    "艾宾浩斯复活",
+    "墨客工坊制签",
+    "修习录六维雷达",
+    "Electron 桌面双端"
+  ],
+
+  "features": [
+    "学段（小学/初中/高中）× 科举品阶（童生→大学士）闯关与阅历经验系统",
+    "古诗词 / 文言文 / 阅读理解三类题库筛选",
+    "单题内字义选择、词类活用、译文完形、现代汉语语序拖拽排序",
+    "ContextSlicer 动态考点切换与语音长按吟诵相似度判定",
+    "答错卷轴反馈、连击加分、升级庆祝与五声音效",
+    "错题复活赛（全局 +5/+15）与洗墨池错题重练",
+    "闯关藏书签解锁与藏经阁双面卡片浏览",
+    "墨客工坊 LLM 断句制签与 Unsplash 水墨背景",
+    "修习录：学情概览、文心雷达、翰林步履折线、夫子提示",
+    "学习设置面板：LLM API 配置、智能补货开关、主题切换",
+    "断点续传（playSessionPersistence）与 Electron 多用户进度",
+    "开发/演示模式一键注入体验数据（VITE_DEMO_MODE）"
+  ],
+
+  "sections": [
+    {
+      "id": "background",
+      "title": "项目背景",
+      "type": "text",
+      "content": "墨韵寻踪（moyun-xunzong）面向 K12 文言文与古诗词自学/巩固场景，将「刷题」包装为科举晋级体验。项目 v0.0.1，已实现 Web 与 Windows 桌面双端运行；种子题库 109 道存于 src/data/db.json，经 scripts/upgrade_database.js 可批量升维为含 slices 与 reorder_sequence 的全能型结构。除核心答题外，扩展了藏经阁书签、墨客工坊 UGC 制签与修习录学情档案等模块。"
+    },
+    {
+      "id": "architecture",
+      "title": "系统架构",
+      "type": "architecture",
+      "content": {
+        "overview": "展示层（Vue 组件 + Pinia）→ 领域服务层（QuizService / quizBankFilter / knowledgeTracker / targetedReplenish / memoryStore / studyJournal / bookmarkCatalog）→ 数据层（db.json 种子、localStorage、Electron SQLite）。LLM 在补货、UGC 制签与离线升维路径调用，失败可回退 Mock。",
+        "image": "",
+        "modules": [
+          {
+            "name": "App.vue + game / quizSession stores",
+            "description": "应用壳、动态权重回合计划、答题反馈、断点续传与音效"
+          },
+          {
+            "name": "QuizCard / ContextSlicer / TranslationCloze / ReorderPuzzle",
+            "description": "单题多阶段 UI：字义/词性/译文完形/句序/语音吟诵"
+          },
+          {
+            "name": "quizBankCore.js",
+            "description": "normalizeStoredItem 校验与 buildUniversalLLMSystemPrompt，Node 与前端共用"
+          },
+          {
+            "name": "QuizService.js + quizBankFilter.js + quizRoundSampling.js",
+            "description": "题库读写、加权抽题、近期去重、定向 LLM 补货与 UGC 分析"
+          },
+          {
+            "name": "memoryStore.js + WashInkQuizModal",
+            "description": "艾宾浩斯复活调度、错题队列、洗墨池重练与书签/UGC 书签持久化"
+          },
+          {
+            "name": "StudyProfileDrawer + studyJournal.js",
+            "description": "修习录日课统计、六维雷达聚合、夫子提示与 Chart.js 可视化"
+          },
+          {
+            "name": "UGCGenerator + EtymologyCard + BookmarkGallery",
+            "description": "墨客工坊 LLM 断句制签、预览保存与藏经阁展示"
+          },
+          {
+            "name": "electron/main.cjs + db.cjs",
+            "description": "桌面运行时：窗口管理、SQLite 初始化、题库/用户/进度 IPC"
+          },
+          {
+            "name": "scripts/upgrade_database.js",
+            "description": "离线 LLM 批量升维、限流与每 5 题 checkpoint 写回"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical-highlights",
+      "title": "技术亮点",
+      "type": "features",
+      "content": [
+        "全能型 StoredQuizItem：一条记录同时服务字义、词类、译文完形与句序交互；slicesFromStoredItem 兼容旧版单体字段",
+        "quizBankFilter 动态权重轮盘：学段/位阶/类别匹配加分，近期 56 题衰减，艾宾浩斯到期错题 EBBINGHAUS_BOOST=5.0 加权",
+        "targetedReplenish 智能补货：未做题池 < MIN_UNTOUCHED_POOL(5) 或连续 3 次错误率 > 50% 时拼接字典+语料 Context 调用 LLM",
+        "UGC 断句制签：analyzeUgcCharacter 返回 core_token 与 segmented_lines，bookmarkCardTypography 驱动 hero 排版与 Unsplash 水墨背景",
+        "修习录聚合：studyJournal 按 grammar tag 映射六维雷达，buildMasterRadarTip 生成夫子定向补货提示",
+        "llmConfig BYOK：仅填 API Key 时 inferBaseUrlFromApiKey 推断 DeepSeek/OpenRouter/OpenAI 等兼容端点",
+        "playSessionPersistence：未完成对局写入 localStorage，ResumeSessionModal 恢复 roundPlan 与进度"
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "技术挑战与解决方案",
+      "type": "challenges",
+      "content": [
+        {
+          "title": "旧版单体题库无法驱动多考点与句序题",
+          "problem": "db.json 早期仅为 target_word + distractor_pool 结构，QuizCard 无法在同一篇目内切换多考点或绑定 reorder_sequence",
+          "solution": "定义全能型 schema，编写 upgrade_database.js 调用 buildUniversalLLMSystemPrompt 批量升维，normalizeStoredItem gate 写入，checkpoint 每 5 题落盘"
+        },
+        {
+          "title": "静态过滤导致可用题池过小",
+          "problem": "按学段/位阶硬过滤后，部分组合下可用题量不足，且无法兼顾错题复习优先级",
+          "solution": "改为 quizBankFilter 全库加权采样：匹配加分 + 近期衰减 + buildEbbinghausBoostMap 到期加成，quizRoundSampling 同轮篇目去重"
+        },
+        {
+          "title": "LLM 返回 JSON 不稳定",
+          "problem": "补货与 UGC 分析接口返回格式不一致，直接入库易失败",
+          "solution": "正则提取 JSON + normalizeStoredItem / parseUgcAnalysisResponse 校验；升维脚本记录失败题号并支持重跑跳过已升维项"
+        },
+        {
+          "title": "错题复习与正常闯关抢同一队列",
+          "problem": "错题需要在合适时机插入，又不能打断当前回合节奏",
+          "solution": "memoryStore 全局计数 + REVIVAL_GLOBAL_OFFSETS [5,15] 插入 revival 槽位；洗墨池提供主动重练入口"
+        },
+        {
+          "title": "桌面与浏览器双模式数据不一致",
+          "problem": "Web 与 Electron 进度、题库扩展存储位置不同",
+          "solution": "Electron preload 暴露 moyunDb IPC；浏览器回退 localStorage + 种子 db.json，App.vue 通过 dbAvailable() 分支绑定进度适配器"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "title": "运行时状态",
+      "type": "runtime",
+      "content": {
+        "stateMachine": [
+          {
+            "state": "boot",
+            "label": "启动",
+            "description": "加载设置、hydrate 进度与 memoryStore，检测未完成 playSession",
+            "transitions": "resume_modal | build_round_plan"
+          },
+          {
+            "state": "round_plan",
+            "label": "组卷",
+            "description": "weightedSampleRoundSlots 生成 bank / memory_revival 槽位",
+            "transitions": "load_question"
+          },
+          {
+            "state": "answering",
+            "label": "作答",
+            "description": "QuizCard 多阶段：slice → translation_cloze → reorder → voice",
+            "transitions": "scroll_feedback"
+          },
+          {
+            "state": "scroll_feedback",
+            "label": "卷轴反馈",
+            "description": "ScrollFeedbackModal 展示正误、更新 knowledgeTracker 与 dailyJournal",
+            "transitions": "next_slot | round_epilogue | level_up"
+          },
+          {
+            "state": "round_epilogue",
+            "label": "回合结语",
+            "description": "MasterEpilogueScroll 汇总本轮表现，可选 LLM 生成结语",
+            "transitions": "build_round_plan"
+          }
+        ],
+        "recovery": [
+          {
+            "id": "resume_session",
+            "title": "续局",
+            "description": "ResumeSessionModal 从 playSessionPersistence 恢复 roundPlan 与 currentIndex",
+            "icon": "RotateCcw"
+          },
+          {
+            "id": "wash_ink",
+            "title": "洗墨池",
+            "description": "StudyProfileDrawer 错题卡片触发 WashInkQuizModal 重新破局",
+            "icon": "Droplets"
+          },
+          {
+            "id": "revival",
+            "title": "复活赛",
+            "description": "全局第 5、15 题自动插入 memory_revival 槽位并刷新干扰项",
+            "icon": "Flame"
+          }
+        ]
+      }
+    }
+  ],
+
+  "metrics": [
+    {
+      "label": "种子题库规模",
+      "value": "109",
+      "description": "src/data/db.json 条目数",
+      "trend": "neutral"
+    },
+    {
+      "label": "单元测试",
+      "value": "87",
+      "description": "node --test tests/**/*.test.js，全部通过",
+      "trend": "optimal"
+    },
+    {
+      "label": "科举品阶",
+      "value": "6",
+      "description": "童生→大学士，LEVEL_EXP_THRESHOLDS 共 6 档",
+      "trend": "neutral"
+    },
+    {
+      "label": "文心雷达维度",
+      "value": "6",
+      "description": "STUDY_RADAR_DIMENSIONS 语法与理解六轴",
+      "trend": "neutral"
+    },
+    {
+      "label": "定向补货阈值",
+      "value": "5",
+      "description": "MIN_UNTOUCHED_POOL：学段未做题少于此值触发补货",
+      "trend": "neutral"
+    },
+    {
+      "label": "语音匹配阈值",
+      "value": "0.9",
+      "description": "matchSpeechToText 默认相似度阈值",
+      "trend": "neutral"
+    },
+    {
+      "label": "升维 checkpoint",
+      "value": "5",
+      "description": "upgrade_database.js 每成功 5 题写回文件",
+      "trend": "neutral"
+    }
+  ],
+
+  "media": {
+    "cover": "cover.png",
+    "hero": "hero.png",
+    "demo": "",
+    "video": "ugc-bookmark.mp4",
+    "screenshots": [
+      {
+        "title": "句序重排界面（基础玩法展示）",
+        "description": "拖拽玉石块为现代汉语语序，确认后进入下一考点或反馈",
+        "file": "screenshots/01-reorder-puzzle.png"
+      },
+      {
+        "title": "文言文释义关卡 · 动态考点多模态界面",
+        "description": "核心答题页：点击高亮字切换考点，支持选项作答与开始吟诵",
+        "file": "screenshots/02-quiz-multimodal.png"
+      },
+      {
+        "title": "藏经阁书签页面",
+        "description": "闯关藏书与墨客手制签，双面卡片轻点翻面",
+        "file": "screenshots/03-bookmark-gallery.png"
+      },
+      {
+        "title": "修习录 · 个人信息页面（翰林步履）",
+        "description": "近 7 日题量与正确率折线，展示品阶晋升轨迹",
+        "file": "screenshots/04-study-profile-hanlin.png"
+      },
+      {
+        "title": "修习录 · 个人信息页面（学情概览）",
+        "description": "修习天数、字卡收藏、全局正确率、文心雷达与洗墨池",
+        "file": "screenshots/05-study-profile-radar.png"
+      }
+    ]
+  },
+
+  "demo": {
+    "available": true,
+    "mode": "VITE_DEMO_MODE=true 或 import.meta.env.DEV",
+    "commands": [
+      "npm install",
+      "npm run dev",
+      "npm run electron:start",
+      "npm run dist:win"
+    ],
+    "scenarios": [
+      "Web 开发模式闯关：选择学段与品阶，完成字义/词性/句序多阶段答题",
+      "修习录演示：开发模式下点击「一键注入体验数据」填充雷达与日课折线",
+      "墨客工坊制签：配置 LLM API 后输入古文，生成 core_token 与 segmented_lines 预览书签",
+      "LLM 智能补货：连续作答触发薄弱点补货，观察题库条目增加",
+      "错题复活：答错后继续作答至全局第 5 或第 15 题，验证 revival 插入",
+      "断点续传：中途刷新页面，ResumeSessionModal 恢复未完成回合"
+    ]
+  },
+
+  "links": {
+    "github": "https://github.com/yufan2116/moyun-xunzong",
+    "demo": "",
+    "docs": "",
+    "video": ""
+  },
+
+  "resumeBullets": {
+    "zh": [
+      "独立开发墨韵寻踪（Vue3 + Electron）文言文闯关应用，设计全能型题库 schema（slices/reorder_sequence/translation_cloze），实现单题多考点切换、译文完形与句序拖拽交互。",
+      "实现 quizBankFilter 动态权重抽题与 targetedReplenish 定向 LLM 补货；交付墨客工坊 UGC 断句制签、藏经阁书签与修习录六维雷达档案。",
+      "构建艾宾浩斯错题复活、洗墨池重练与 playSession 断点续传；编写 Node 升维脚本将 109 道种子题批量升维，配套 87 项单元测试与 Windows 安装包。"
+    ],
+    "en": [
+      "Built Moyun Xunzong, a Vue 3 + Electron classical-Chinese quiz app with a universal item schema (multi-point slices, reorder blocks, translation cloze) and in-question context slicing UI.",
+      "Implemented weighted bank sampling, Ebbinghaus revival scheduling, LLM-targeted replenishment, UGC bookmark workshop, and a six-axis study profile dashboard with Chart.js.",
+      "Shipped offline LLM upgrade scripts with rate limiting and checkpoint writes for 109 seed items, plus 87 Node.js unit tests and Windows NSIS/Portable builds."
+    ]
+  },
+
+  "interview": {
+    "pitchZh": "墨韵寻踪是我做的一款文言文闯关桌面应用。核心是把每道题建模成「全能型」记录：同一段原文里可以有多个 slices 考点，还能绑译文完形和 reorder 语序块。前端用 ContextSlicer 做可点击语境，答完字义还能拖拽语序。抽题上我从硬过滤改成了 quizBankFilter 动态权重轮盘，兼顾学段匹配、近期去重和艾宾浩斯错题加成。LLM 用在三块：薄弱点定向补货、墨客工坊断句制签、以及离线升维脚本。修习录用 Chart.js 做六维雷达和日课折线，洗墨池让用户主动重练错题。桌面端用 Electron 和 SQLite 存进度，整体有 87 个单元测试。",
+    "pitchEn": "Moyun Xunzong is a desktop classical-Chinese quiz app I built with Vue 3 and Electron. Each question is a universal record with multiple context slices plus optional translation cloze and reorder segments, rendered through an interactive passage slicer and drag-and-drop word order. I replaced rigid bank filtering with weighted sampling that balances stage fit, recent-id decay, and Ebbinghaus revival boosts. LLMs power targeted replenishment, the UGC bookmark workshop with segmented_lines, and offline seed upgrades. A study profile dashboard aggregates six radar dimensions and daily accuracy trends, while wrong-answer review runs through scheduled revivals and an ink-washing retry modal. Electron and SQLite handle desktop persistence, backed by 87 unit tests.",
+    "qa": [
+      {
+        "q": "为什么要把字义、词性、句序放在同一条题库记录里？",
+        "a": "减少同一篇目重复入库，并让用户在一轮交互里完成「认字义→看语法→理语序」的完整路径。slices[] 描述考点，reorder_sequence[] 与 translation_cloze 描述后续阶段，QuizCard 按阶段切换 UI，比 quiz_type 单字段更利于扩展。"
+      },
+      {
+        "q": "动态权重抽题如何工作？",
+        "a": "quizBankFilter.scoreQuestionWeight 对全库条目按学段/位阶/类别匹配加分，近期 56 题 ID 乘以 RECENT_PENALTY=0.1 衰减，memoryStore 中到期错题 bankId 乘以 EBBINGHAUS_BOOST=5.0。weightedSampleRoundSlots 按权重无放回抽样，quizRoundSampling 同轮 passageDedupeKey 去重。"
+      },
+      {
+        "q": "墨客工坊的 LLM 断句如何实现？",
+        "a": "UGCGenerator 调用 QuizService.analyzeUgcCharacter，system prompt 要求返回 core_token 与 segmented_lines。解析后经 bookmarkCardTypography 排版 hero 字，bookmarkVisual 按 visual_tags/mood 选取 Unsplash 水墨背景，保存至 memoryStore UGC 书签并在藏经阁「墨客手制」Tab 展示。"
+      },
+      {
+        "q": "Electron 与纯 Web 模式有什么区别？",
+        "a": "Electron 通过 preload 暴露 moyunDb，SQLite 持久化用户进度并可管理多用户；Web 模式用 localStorage 存题库与统计，种子来自 src/data/db.json。App.vue 在 dbAvailable() 为真时绑定进度适配器，否则走浏览器存储。"
+      }
+    ]
+  },
+
+  "tags": [
+    "Vue3",
+    "Electron",
+    "EdTech",
+    "Classical Chinese",
+    "LLM",
+    "SQLite",
+    "Pinia",
+    "Vite",
+    "Gamification",
+    "Spaced Repetition",
+    "Chart.js",
+    "UGC"
+  ],
+
+  "targetRoles": [
+    "Full-stack Developer",
+    "Frontend Developer",
+    "AI Application Developer",
+    "EdTech Product Engineer",
+    "Desktop Application Developer"
+  ],
+
+  "runtime": {
+    "stateMachine": [
+      {
+        "state": "boot",
+        "label": "启动",
+        "description": "加载设置、hydrate 进度与 memoryStore，检测未完成 playSession",
+        "transitions": "resume_modal | build_round_plan"
+      },
+      {
+        "state": "round_plan",
+        "label": "组卷",
+        "description": "weightedSampleRoundSlots 生成 bank / memory_revival 槽位",
+        "transitions": "load_question"
+      },
+      {
+        "state": "answering",
+        "label": "作答",
+        "description": "QuizCard 多阶段：slice → translation_cloze → reorder → voice",
+        "transitions": "scroll_feedback"
+      },
+      {
+        "state": "scroll_feedback",
+        "label": "卷轴反馈",
+        "description": "ScrollFeedbackModal 展示正误、更新 knowledgeTracker 与 dailyJournal",
+        "transitions": "next_slot | round_epilogue | level_up"
+      },
+      {
+        "state": "round_epilogue",
+        "label": "回合结语",
+        "description": "MasterEpilogueScroll 汇总本轮表现，可选 LLM 生成结语",
+        "transitions": "build_round_plan"
+      }
+    ],
+    "timeline": [],
+    "recovery": [
+      {
+        "id": "resume_session",
+        "title": "续局",
+        "description": "ResumeSessionModal 从 playSessionPersistence 恢复 roundPlan 与 currentIndex",
+        "icon": "RotateCcw"
+      },
+      {
+        "id": "wash_ink",
+        "title": "洗墨池",
+        "description": "StudyProfileDrawer 错题卡片触发 WashInkQuizModal 重新破局",
+        "icon": "Droplets"
+      },
+      {
+        "id": "revival",
+        "title": "复活赛",
+        "description": "全局第 5、15 题自动插入 memory_revival 槽位并刷新干扰项",
+        "icon": "Flame"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "projects": [
+    "ai-sandbox-os",
+    "dynamic-world-simulation-engine",
+    "exam-generator",
+    "moyun",
+    "roguelike-card-battle"
+  ]
+}

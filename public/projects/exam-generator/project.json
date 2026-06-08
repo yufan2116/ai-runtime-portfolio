@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0",
+  "id": "exam-generator",
+  "slug": "exam-generator",
+  "title": "Exam Generator",
+  "subtitle": "LLM-Powered Assessment Builder",
+  "category": "AI Application",
+  "status": "Completed",
+  "featured": false,
+  "priority": 3,
+
+  "summary": {
+    "oneLine": "基于课程材料自动生成测验题与解析。",
+    "short": "上传教学大纲或讲义，由 LLM 生成选择题、简答题及参考答案，支持导出与人工校对。",
+    "problem": "手工出题耗时且难以覆盖知识点分布。",
+    "solution": "结构化 Prompt + 题型模板 + 批量生成与导出。"
+  },
+
+  "role": {
+    "title": "Solo Developer",
+    "responsibilities": [],
+    "contributions": []
+  },
+
+  "techStack": {
+    "frontend": ["React", "TypeScript"],
+    "backend": ["Python", "FastAPI"],
+    "ai": ["OpenAI API", "Prompt Templates"],
+    "database": [],
+    "infra": [],
+    "tools": ["GitHub"]
+  },
+
+  "highlights": [
+    "Multi-type Questions",
+    "Batch Export",
+    "Rubric Hints"
+  ],
+
+  "features": [
+    "材料解析",
+    "题型配置",
+    "Markdown / JSON 导出"
+  ],
+
+  "sections": [
+    {
+      "id": "background",
+      "title": "项目背景",
+      "type": "text",
+      "content": "为教师与助教减少重复出题工作，用 LLM 从课程材料生成可编辑的试题库。"
+    },
+    {
+      "id": "architecture",
+      "title": "系统架构",
+      "type": "architecture",
+      "content": {
+        "overview": "Upload → Parse → LLM Generate → Review → Export",
+        "image": "",
+        "modules": [
+          {
+            "name": "Material Parser",
+            "description": "提取章节与知识点"
+          },
+          {
+            "name": "Question Generator",
+            "description": "按模板批量出题"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical-highlights",
+      "title": "技术亮点",
+      "type": "features",
+      "content": [
+        "多题型 Prompt 模板",
+        "批量导出 Markdown / JSON",
+        "人工校对工作流"
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "技术挑战与解决方案",
+      "type": "challenges",
+      "content": []
+    }
+  ],
+
+  "metrics": [],
+
+  "media": {
+    "cover": "cover.png",
+    "hero": "",
+    "demo": "",
+    "video": "",
+    "screenshots": []
+  },
+
+  "demo": {
+    "available": false,
+    "mode": "",
+    "commands": [],
+    "scenarios": []
+  },
+
+  "links": {
+    "github": "https://github.com/yufan2116/AI-generated-question-system",
+    "demo": "",
+    "docs": "",
+    "video": ""
+  },
+
+  "resumeBullets": {
+    "zh": [
+      "构建 LLM 驱动的试题生成工具，支持多题型与批量导出。"
+    ],
+    "en": []
+  },
+
+  "interview": {
+    "pitchZh": "",
+    "pitchEn": "",
+    "qa": []
+  },
+
+  "tags": ["LLM", "EdTech", "FastAPI"],
+  "targetRoles": ["AI Engineer", "Full-stack Developer"]
+}

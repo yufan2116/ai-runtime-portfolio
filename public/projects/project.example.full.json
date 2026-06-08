@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0",
+  "id": "your-project-id",
+  "slug": "your-project-id",
+  "title": "项目标题",
+  "subtitle": "英文或中文副标题",
+  "category": "AI Runtime / 其他分类",
+  "status": "Completed",
+  "featured": false,
+  "priority": 10,
+
+  "summary": {
+    "oneLine": "一句话介绍（项目卡片、首页 Featured）",
+    "short": "2–4 句完整描述（详情页「项目概述」）",
+    "problem": "痛点（详情页 Hero 主文案）",
+    "solution": "方案（详情页「解决方案」）"
+  },
+
+  "role": {
+    "title": "你的角色，如 Creator & Lead Developer",
+    "responsibilities": [
+      "职责 1",
+      "职责 2"
+    ],
+    "contributions": [
+      "成果 1",
+      "成果 2"
+    ]
+  },
+
+  "techStack": {
+    "frontend": ["React", "TypeScript"],
+    "backend": ["Python", "FastAPI"],
+    "ai": ["LLM API", "Tool Calling"],
+    "database": ["PostgreSQL"],
+    "infra": ["Docker", "SSE"],
+    "tools": ["GitHub", "Vercel"]
+  },
+
+  "highlights": [
+    "卡片标签 1",
+    "卡片标签 2"
+  ],
+
+  "features": [
+    "功能点 1",
+    "功能点 2"
+  ],
+
+  "sections": [
+    {
+      "id": "background",
+      "title": "项目背景",
+      "type": "text",
+      "content": "段落文字，支持多行叙述。"
+    },
+    {
+      "id": "architecture",
+      "title": "系统架构",
+      "type": "architecture",
+      "content": {
+        "overview": "A → B → C 一句话数据流",
+        "image": "architecture.png",
+        "modules": [
+          {
+            "name": "模块名",
+            "description": "模块说明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical-highlights",
+      "title": "技术亮点",
+      "type": "features",
+      "content": [
+        "亮点条目 1",
+        "亮点条目 2"
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "技术挑战与解决方案",
+      "type": "challenges",
+      "content": [
+        {
+          "title": "挑战标题",
+          "problem": "遇到的问题",
+          "solution": "如何解决"
+        }
+      ]
+    }
+  ],
+
+  "metrics": [
+    {
+      "label": "指标名",
+      "value": "数值",
+      "description": "可选说明",
+      "trend": "optimal"
+    }
+  ],
+
+  "media": {
+    "cover": "cover.png",
+    "hero": "hero.png",
+    "demo": "demo.gif",
+    "video": "demo.mp4",
+    "screenshots": [
+      {
+        "title": "截图标题",
+        "description": "这张图展示什么",
+        "file": "screenshots/01-dashboard.png"
+      }
+    ]
+  },
+
+  "demo": {
+    "available": true,
+    "mode": "DEMO_MODE=true",
+    "commands": [
+      "npm install",
+      "npm run dev"
+    ],
+    "scenarios": [
+      "场景 1",
+      "场景 2"
+    ]
+  },
+
+  "links": {
+    "github": "https://github.com/username/repo",
+    "demo": "https://在线演示地址（可选）",
+    "docs": "https://文档地址（可选）",
+    "video": ""
+  },
+
+  "resumeBullets": {
+    "zh": [
+      "简历 bullet 1",
+      "简历 bullet 2"
+    ],
+    "en": []
+  },
+
+  "interview": {
+    "pitchZh": "30 秒中文自述",
+    "pitchEn": "30-second elevator pitch",
+    "qa": [
+      {
+        "q": "面试可能问的问题？",
+        "a": "你的回答"
+      }
+    ]
+  },
+
+  "tags": ["标签1", "标签2"],
+  "targetRoles": ["AI Engineer", "Backend Developer"],
+
+  "runtime": {
+    "stateMachine": [
+      {
+        "state": "created",
+        "label": "Created",
+        "description": "状态说明",
+        "transitions": "planning | cancelled"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "1",
+        "time": "00:00.000",
+        "type": "status",
+        "label": "Run created",
+        "detail": "可选细节",
+        "status": "done"
+      }
+    ],
+    "recovery": [
+      {
+        "id": "cancel",
+        "title": "Cancel",
+        "description": "能力说明",
+        "icon": "XCircle"
+      }
+    ]
+  }
+}
