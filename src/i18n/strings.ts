@@ -16,6 +16,9 @@ const zh: Dict = {
   'hero.cta.projects': '查看项目',
   'hero.cta.github': 'GitHub',
   'hero.cta.resume': '简历',
+  'hero.outcomesLabel': '代表性成果',
+  'hero.stackLabel': '核心技术栈',
+  'hero.featuredLabel': '代表作',
 
   // sections
   'home.engineering.label': '工程聚焦',
@@ -56,6 +59,7 @@ const zh: Dict = {
   'runtimeFlow.recovery': '恢复能力',
   'runtimeFlow.toolCalls': '工具调用',
   'runtimeFlow.completed': '已完成',
+  'runtimeFlow.live': '运行中',
 }
 
 const en: Dict = {
@@ -72,6 +76,9 @@ const en: Dict = {
   'hero.cta.projects': 'View Projects',
   'hero.cta.github': 'GitHub',
   'hero.cta.resume': 'Resume',
+  'hero.outcomesLabel': 'Selected Outcomes',
+  'hero.stackLabel': 'Core Stack',
+  'hero.featuredLabel': 'Flagship Project',
 
   // sections
   'home.engineering.label': 'Engineering Focus',
@@ -114,6 +121,7 @@ const en: Dict = {
   'runtimeFlow.recovery': 'Recovery',
   'runtimeFlow.toolCalls': 'Tools',
   'runtimeFlow.completed': 'Completed',
+  'runtimeFlow.live': 'LIVE',
 }
 
 export function t(lang: Language, key: keyof typeof en): string {

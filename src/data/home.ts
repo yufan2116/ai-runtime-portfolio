@@ -15,15 +15,18 @@ export function getDisplayName(lang: Language) {
 export function getHeroCopy(lang: Language) {
   return {
     name: getDisplayName(lang),
-    title: 'AI Systems & Runtime Engineer',
+    title:
+      lang === 'en'
+        ? 'AI Systems & Runtime Engineer'
+        : 'AI 系统与 Runtime 工程师',
     tagline:
       lang === 'en'
         ? 'Agent Runtime Architect'
         : 'Agent Runtime 架构师',
     description:
       lang === 'en'
-        ? 'Recoverable AI runtime systems — resilient agents, checkpointed runs, and production-grade orchestration.'
-        : '可恢复的 AI Runtime 系统 — 韧性 Agent、检查点续跑与生产级编排。',
+        ? 'From agent runtimes and RAG pipelines to full-stack AI apps — shipped with tests, metrics, and deployable backends.'
+        : '从 Agent Runtime、RAG 流水线到全栈 AI 应用 — 配套测试、指标与可部署后端一并交付。',
     badges:
       lang === 'en'
         ? [
@@ -84,31 +87,31 @@ export function getEngineeringFocus(lang: Language): EngineeringFocusItem[] {
   return [
     {
       icon: Bot,
-      title: 'Runtime Systems',
+      title: 'Runtime 系统',
       description:
         '构建可恢复 AI Runtime，支持状态机、SSE、Checkpoint、Retry 与长任务恢复。',
     },
     {
       icon: Workflow,
-      title: 'Workflow Orchestration',
+      title: '工作流编排',
       description:
         '实现多步骤 Agent Workflow，包括 Tool Calling、任务编排、状态同步与异步执行。',
     },
     {
       icon: Sparkles,
-      title: 'AI Applications',
+      title: 'AI 应用',
       description:
         '开发 RAG、自动调研、智能问答与 AI 游戏等面向用户的 AI 应用。',
     },
     {
       icon: Wrench,
-      title: 'Developer Infrastructure',
+      title: '开发者基础设施',
       description:
         '设计可观测性、Timeline、Artifact 管理与 Streaming UI 等开发者基础设施。',
     },
     {
       icon: Monitor,
-      title: 'Full Stack Delivery',
+      title: '全栈交付',
       description:
         '从前端交互到后端 API、数据库与部署，完成完整 AI 系统交付。',
     },
